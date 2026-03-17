@@ -1,0 +1,131 @@
+<div class="home-container">
+
+  <section class="hero-section">
+    <div class="hero-content">
+      <p class="eyebrow">Descubre lugares con identidad</p>
+      <h1 class="neon-text-main">Ubica2</h1>
+      <p class="hero-desc">
+        Navega lugares y eventos de forma visual, filtra por ciudad y precio, y gestiona tu experiencia 
+        en tiempo real con tecnología de vanguardia.
+      </p>
+    </div>
+    <div class="hero-glow"></div>
+  </section>
+
+  <section class="map-section">
+    <div class="section-header">
+      <h2 class="neon-text-main">Explora el Mapa</h2>
+      <p class="sub-text">Encuentra rutas dinámicas y lugares cerca de ti</p>
+    </div>
+    <div id="map" class="interactive-map neon-box"></div>
+  </section>
+
+  <section class="featured-carousel-section" *ngIf="places().length > 0">
+    <swiper-container 
+      init="false" 
+      class="home-swiper" 
+      pagination="true">
+      <swiper-slide *ngFor="let place of places()">
+        <div class="slide-wrapper" (click)="goToDetail(place.id)" style="cursor: pointer;">
+          <img [src]="place.images?.[0]?.url || 'assets/placeholder.jpg'" [alt]="place.name" class="slide-img" loading="lazy" />
+          <div class="slide-info">
+            <span class="type-badge">{{ place.placeType?.name || 'Destacado' }}</span>
+            <h2 class="slide-title">{{ place.name }}</h2>
+            <p class="slide-location">📍 {{ place.city?.name || 'Explorar' }}</p>
+            <button class="btn-view-more">VER DETALLE</button>
+          </div>
+          <div class="slide-gradient"></div>
+        </div>
+      </swiper-slide>
+    </swiper-container> 
+  </section>
+
+  <section class="filters-panel">
+    <form [formGroup]="form" (ngSubmit)="onFilter()" class="filters-container glass-panel">
+      <div class="search-box">
+        <input formControlName="search" type="text" placeholder="Buscar por nombre..." />
+      </div>
+
+      <div class="selects-group">
+        <select formControlName="cityId">
+          <option value="">Todas las ciudades</option>
+          <option *ngFor="let city of cities()" [value]="city.id">{{ city.name }}</option>
+        </select>
+
+        <select formControlName="placeTypeId">
+          <option value="">Todos los tipos</option>
+          <option *ngFor="let type of placeTypes()" [value]="type.id">{{ type.name }}</option>
+        </select>
+
+        <select formControlName="priceLevel" class="price-select">
+          <option value="">Precio</option>
+          <option value="1">$</option>
+          <option value="2">$$</option>
+          <option value="3">$$$</option>
+          <option value="4">$$$$</option>
+        </select>
+      </div>
+
+      <div class="actions-row">
+        <label class="cyber-switch">
+          <input type="checkbox" formControlName="openNow" />
+          <span class="slider"></span>
+          <span class="label-text">Abierto ahora</span>
+        </label>
+        <button type="submit" class="btn-neon-filter">FILTRAR RESULTADOS</button>
+      </div>
+    </form>
+  </section>
+<section class="places-grid" *ngIf="!loading(); else loader">
+  <article class="place-card" *ngFor="let place of places()">
+    <div class="card-inner">
+      <div class="card-img-box" (click)="goToDetail(place.id)">
+        <img [src]="place.images?.[0]?.url || 'assets/placeholder.jpg'" 
+             [alt]="place.name" 
+             class="place-img-main"
+             loading="lazy">
+        <div class="type-tag-wrapper">
+          <span class="type-tag">{{ place.placeType?.name || 'Lugar' }}</span>
+        </div>
+      </div>
+
+      <div class="card-content">
+        <div class="place-header">
+          <h3 class="place-title">{{ place.name }}</h3>
+          <span class="status-indicator" [class.online]="place.status === 'PUBLISHED'"></span>
+        </div>
+
+        <p class="description-text">
+          {{ (place.description | slice:0:80) || 'Explora los servicios y experiencias únicas en este establecimiento.' }}...
+        </p>
+
+        <div class="place-meta">
+          <span class="location-tag">📍 {{ place.city?.name || 'Armenia' }}</span>
+          <span class="price-tag" *ngIf="place.priceLevel">
+            {{ '$'.repeat(place.priceLevel) }}
+          </span>
+        </div>
+
+        <div class="place-actions">
+          <button (click)="goToDetail(place.id)" class="btn-main-neon">
+            VER DETALLE
+          </button>
+          
+          <button class="btn-fav-circle" (click)="toggleFavorite(place.id)">
+            <span class="heart-icon" [class.is-fav]="favoriteIds().has(place.id)">❤</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+
+  <ng-template #loader>
+    <div class="loader-container">
+      <div class="neon-spinner"></div>
+      <p class="loader-text">Escaneando la ciudad...</p>
+    </div>
+  </ng-template>
+
+</div>

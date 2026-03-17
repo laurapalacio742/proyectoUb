@@ -1,0 +1,51 @@
+<div class="auth-overlay">
+  <section class="auth-card neon-box">
+    <div class="card-glow"></div>
+    
+    <header class="auth-header">
+      <h1 class="neon-title">Crear Cuenta</h1>
+      <p class="subtitle">Únete a la red inteligente de Ubica2</p>
+    </header>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+      
+      <div class="input-group">
+        <label>Nombre completo</label>
+        <input type="text" formControlName="fullName" placeholder="Tu nombre artístico o real" />
+      </div>
+
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" formControlName="email" placeholder="correo@dominio.com" />
+      </div>
+
+      <div class="input-group">
+        <label>Teléfono (opcional)</label>
+        <input type="text" formControlName="phone" placeholder="+57 300 000 0000" />
+      </div>
+
+      <div class="input-group">
+        <label>Contraseña</label>
+        <input type="password" formControlName="password" placeholder="••••••••" />
+      </div>
+
+      <button type="submit" class="btn-neon" [disabled]="loading()">
+        <span class="btn-text">{{ loading() ? 'Iniciando secuencia...' : 'Crear cuenta' }}</span>
+        <div class="btn-glow"></div>
+      </button>
+    </form>
+
+    <div class="status-zone">
+      <p class="error-bubble" *ngIf="error()">
+        <span class="icon">⚠️</span> {{ error() }}
+      </p>
+    </div>
+
+    <footer class="auth-footer">
+      <p class="hint">
+        ¿Ya tienes cuenta? 
+        <a routerLink="/login" class="neon-link">Inicia sesión</a>
+      </p>
+    </footer>
+  </section>
+</div>

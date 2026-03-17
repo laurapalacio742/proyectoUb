@@ -1,0 +1,122 @@
+$neon-purple: #bc13fe;
+$neon-blue: #00d2ff;
+$bg-darker: #0a0a0c;
+$bg-card: rgba(20, 20, 25, 0.9);
+
+.admin-container {
+  padding: 2rem;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.admin-header {
+  margin-bottom: 3rem;
+  .neon-title {
+    font-size: 2.5rem;
+    color: #fff;
+    text-shadow: 0 0 10px $neon-purple;
+    text-transform: uppercase;
+  }
+  .subtitle { color: #888; font-style: italic; }
+}
+
+/* MENSAJES */
+.status-messages {
+  margin-bottom: 1.5rem;
+  .error-msg { color: #ff4d4d; border-left: 3px solid #ff4d4d; padding-left: 10px; }
+  .info-msg { color: $neon-blue; border-left: 3px solid $neon-blue; padding-left: 10px; }
+}
+
+/* CARDS GRID */
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.neon-card {
+  background: $bg-card;
+  border: 1px solid rgba($neon-purple, 0.2);
+  border-radius: 12px;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(5px);
+
+  h2 {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba($neon-purple, 0.3);
+    padding-bottom: 0.5rem;
+  }
+}
+
+/* ANALYTICS */
+.total-big {
+  text-align: center;
+  margin: 1rem 0;
+  span { display: block; color: #888; font-size: 0.8rem; text-transform: uppercase; }
+  strong { font-size: 3rem; color: $neon-purple; text-shadow: 0 0 15px rgba($neon-purple, 0.6); }
+}
+
+.stats-list {
+  list-style: none; padding: 0;
+  li {
+    display: flex; justify-content: space-between; padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    .type { color: #ccc; }
+    .count { color: $neon-blue; font-weight: bold; }
+  }
+}
+
+/* FORMULARIOS */
+.admin-form {
+  .form-row {
+    display: flex; gap: 10px; margin-bottom: 1rem;
+    input, select {
+      background: #000; border: 1px solid #333; color: #fff;
+      padding: 10px; border-radius: 5px; flex: 1;
+      &:focus { border-color: $neon-purple; outline: none; }
+    }
+  }
+}
+
+.btn-action {
+  width: 100%; padding: 12px; background: $neon-purple; color: #fff;
+  border: none; border-radius: 5px; font-weight: bold; cursor: pointer;
+  transition: 0.3s;
+  &:hover { box-shadow: 0 0 15px $neon-purple; transform: scale(1.02); }
+}
+
+/* TABLA NEÓN */
+.table-wrap { overflow-x: auto; }
+.neon-table {
+  width: 100%; border-collapse: collapse; margin-top: 1rem;
+  th { text-align: left; color: $neon-purple; padding: 12px; border-bottom: 2px solid rgba($neon-purple, 0.3); }
+  td { padding: 12px; color: #eee; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  tr:hover { background: rgba(255,255,255,0.02); }
+}
+
+.id-tag { background: #333; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 0.8rem; }
+
+.status-tag {
+  font-size: 0.7rem; font-weight: bold; padding: 4px 8px; border-radius: 4px;
+  &[data-status="OPEN"] { color: #ffcc00; border: 1px solid #ffcc00; }
+  &[data-status="RESOLVED"] { color: #00ff88; border: 1px solid #00ff88; }
+}
+
+.mini-select { background: #000; color: #fff; border: 1px solid #444; padding: 5px; border-radius: 4px; margin-right: 5px; }
+.btn-save { background: #fff; color: #000; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8rem; font-weight: bold; }
+
+/* AUDITORÍA */
+.audit-list {
+  list-style: none; padding: 0; max-height: 200px; overflow-y: auto;
+  li {
+    font-size: 0.85rem; padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.05);
+    .date { color: #666; margin-right: 10px; }
+    .entity { color: $neon-blue; margin-right: 10px; font-weight: bold; }
+    .action { color: #aaa; }
+  }
+}

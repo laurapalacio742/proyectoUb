@@ -1,0 +1,208 @@
+/* Variables Locales para consistencia */
+$neon-purple: #bc13fe;
+$neon-pink: #ff00ff;
+$bg-card: rgba(20, 20, 25, 0.8);
+$text-dim: #b0b0b0;
+
+.agenda-container {
+  padding: 2rem;
+  min-height: 100vh;
+  
+  .agenda-header {
+    text-align: center;
+    margin-bottom: 3rem;
+
+    .neon-title {
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: #fff;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px $neon-purple, 0 0 20px $neon-purple;
+      margin: 0;
+    }
+
+    .subtitle {
+      color: $text-dim;
+      letter-spacing: 2px;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+/* PANEL DE FILTROS ESTILO TERMINAL */
+.filter-panel {
+  background: $bg-card;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba($neon-purple, 0.3);
+  border-radius: 15px;
+  padding: 1.5rem;
+  margin-bottom: 4rem;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+
+  .neon-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+    align-items: center;
+
+    .input-group {
+      select, input {
+        background: #000;
+        border: 1px solid #333;
+        color: #fff;
+        padding: 12px 15px;
+        border-radius: 8px;
+        outline: none;
+        transition: 0.3s;
+        min-width: 200px;
+
+        &:focus {
+          border-color: $neon-purple;
+          box-shadow: 0 0 10px rgba($neon-purple, 0.5);
+        }
+      }
+    }
+
+    .btn-update {
+      background: transparent;
+      border: 2px solid $neon-purple;
+      color: $neon-purple;
+      padding: 12px 30px;
+      border-radius: 8px;
+      font-weight: bold;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.4s;
+      box-shadow: 0 0 10px rgba($neon-purple, 0.2);
+
+      &:hover {
+        background: $neon-purple;
+        color: #fff;
+        box-shadow: 0 0 25px $neon-purple;
+      }
+    }
+  }
+}
+
+/* GRID DE EVENTOS */
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2.5rem;
+}
+
+.event-card {
+  background: $bg-card;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 1.5rem;
+  position: relative;
+  transition: 0.4s;
+  overflow: hidden;
+
+  &:hover {
+    transform: translateY(-10px);
+    border-color: $neon-purple;
+    box-shadow: 0 0 30px rgba($neon-purple, 0.3);
+    
+    .card-glow { opacity: 1; }
+  }
+
+  .card-glow {
+    position: absolute;
+    top: -50%; left: -50%; width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba($neon-purple, 0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: 0.5s;
+    pointer-events: none;
+  }
+
+  .category-tag {
+    background: rgba($neon-purple, 0.2);
+    color: $neon-purple;
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    border: 1px solid $neon-purple;
+  }
+
+  .card-body {
+    margin: 1.5rem 0;
+    h3 { color: #fff; font-size: 1.5rem; margin-bottom: 0.5rem; }
+    p { color: $text-dim; font-size: 0.9rem; line-height: 1.6; }
+  }
+
+  .card-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 1rem;
+    
+    .meta-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.85rem;
+
+      .location { color: #fff; }
+      .price { color: $neon-pink; font-weight: bold; }
+    }
+
+      .btn-view {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 10px;
+      border-radius: 8px;
+      transition: 0.3s;
+
+      &:hover {
+        background: #fff;
+        color: #000;
+        font-weight: bold;
+      }
+    }
+
+    .btn-delete-neon {
+      display: block;
+      background: transparent;
+      color: #ff0055;
+      border: 1px solid #ff0055;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.3s;
+      box-shadow: 0 0 10px rgba(255, 0, 85, 0.2);
+      
+      &:hover {
+        background: #ff0055;
+        color: #fff;
+        box-shadow: 0 0 20px rgba(255, 0, 85, 0.6);
+      }
+    }
+  }
+}
+
+/* LOADING SPINNER NEÓN */
+.loading-state {
+  text-align: center;
+  padding: 4rem;
+  
+  .spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba($neon-purple, 0.1);
+    border-top: 3px solid $neon-purple;
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    animation: spin 1s linear infinite;
+    box-shadow: 0 0 15px $neon-purple;
+  }
+}
+
+@keyframes spin { 100% { transform: rotate(360deg); } }

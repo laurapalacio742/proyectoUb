@@ -1,0 +1,326 @@
+// Variables locales para el componente
+$neon-purple: #bc13fe;
+$neon-blue: #00d2ff;
+$danger: #ff4d4d;
+$card-bg: rgba(18, 18, 23, 0.85);
+
+:host {
+  display: block;
+  background-color: var(--deep-black);
+  min-height: 100vh;
+  padding: 80px 20px;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+.detail-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  animation: slideUp 0.6s ease-out;
+}
+
+/* --- CABECERA NEÓN --- */
+.cover-card {
+  background: linear-gradient(135deg, #16161d 0%, #050505 100%);
+  border: 1px solid rgba($neon-purple, 0.3);
+  border-radius: 20px;
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+
+  .neon-title {
+    font-size: 3rem;
+    color: #fff;
+    text-shadow: 0 0 15px rgba($neon-purple, 0.6);
+    margin: 10px 0;
+  }
+
+  .category-badge {
+    background: rgba($neon-purple, 0.2);
+    color: $neon-purple;
+    padding: 5px 15px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    border: 1px solid $neon-purple;
+  }
+
+  .description {
+    color: #ccc;
+    max-width: 600px;
+    line-height: 1.6;
+  }
+}
+
+/* --- BOTÓN GUARDAR (GLOW EFFECT) --- */
+.btn-fav-glow {
+  background: transparent;
+  color: white;
+  border: 2px solid $neon-purple;
+  padding: 12px 25px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba($neon-purple, 0.2);
+
+  &:hover {
+    background: $neon-purple;
+    box-shadow: 0 0 25px $neon-purple;
+    transform: scale(1.05);
+  }
+}
+
+/* --- GRID DE INFORMACIÓN --- */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+
+  @media (max-width: 768px) { grid-template-columns: 1fr; }
+}
+
+.glass-panel {
+  background: $card-bg;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 25px;
+  border-radius: 15px;
+
+  h2 {
+    color: $neon-blue;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: $neon-blue;
+      border-radius: 50%;
+      box-shadow: 0 0 8px $neon-blue;
+    }
+  }
+}
+
+/* --- LISTAS DE CONTACTOS Y HORARIOS --- */
+.contact-item, .hours-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+  .label, .day { color: #888; font-size: 0.9rem; }
+  .link, .time { color: #fff; text-decoration: none; font-weight: 500; }
+  
+  .link:hover { color: $neon-blue; text-decoration: underline; }
+}
+
+.closed-label { color: $danger !important; font-weight: bold; }
+
+/* --- EVENTOS --- */
+.event-mini-card {
+  background: rgba(0, 0, 0, 0.4);
+  margin-top: 15px;
+  padding: 20px;
+  border-radius: 12px;
+  border-left: 4px solid $neon-purple;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.3s;
+
+  &:hover { background: rgba($neon-purple, 0.1); }
+  h3 { color: #fff; margin: 0; }
+  p { color: #aaa; font-size: 0.9rem; margin-top: 5px; }
+}
+
+/* Event List specific to Place Details */
+.events-panel {
+  margin-top: 30px;
+  h2 { margin-bottom: 20px; }
+}
+.event-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.event-item {
+  padding: 20px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  h3 { color: $neon-purple; margin-bottom: 5px; }
+  p { color: #ccc; font-size: 0.9rem; margin-bottom: 10px; }
+  .meta-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #bbb;
+    margin-bottom: 10px;
+  }
+}
+
+.btn-delete-neon {
+  background: transparent;
+  color: #ff0055;
+  border: 1px solid #ff0055;
+  padding: 8px 15px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  width: 100%;
+  transition: 0.3s;
+  box-shadow: 0 0 10px rgba(255, 0, 85, 0.2);
+  
+  &:hover {
+    background: #ff0055;
+    color: #fff;
+    box-shadow: 0 0 20px rgba(255, 0, 85, 0.6);
+  }
+}
+
+/* --- PANEL DE REPORTE --- */
+.report-panel {
+  background: rgba($danger, 0.05);
+  border: 1px dashed rgba($danger, 0.3);
+  padding: 30px;
+  border-radius: 20px;
+
+  select, textarea {
+    width: 100%;
+    background: #000;
+    border: 1px solid #333;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+
+    &:focus { border-color: $danger; outline: none; }
+  }
+
+  .btn-send {
+    background: $danger;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+  }
+}
+
+/* --- LOADER SCANNER --- */
+.loader-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+
+  .scanner-container {
+    width: 200px;
+    height: 2px;
+    background: rgba($neon-blue, 0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scanner-line {
+    width: 100%;
+    height: 100%;
+    background: $neon-blue;
+    box-shadow: 0 0 15px $neon-blue;
+    animation: scan 2s infinite ease-in-out;
+  }
+
+  .loading-text {
+    color: $neon-blue;
+    margin-top: 20px;
+    letter-spacing: 4px;
+    font-weight: bold;
+  }
+}
+
+/* --- TOAST NOTIFICATIONS --- */
+.toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  .toast {
+    padding: 15px 25px;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    animation: fadeInRight 0.4s ease-out;
+  }
+
+  .error-toast { background: rgba($danger, 0.9); border: 1px solid $danger; }
+  .info-toast { background: rgba(#28a745, 0.9); border: 1px solid #28a745; }
+}
+.cover-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 300px;
+  display: flex;
+  align-items: flex-end;
+  padding: 40px;
+  
+  .cover-image-container {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1;
+    
+    .main-bg-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.5; // Para que el texto se lea bien
+    }
+  }
+  
+  .cover-info {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+.empty-panel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 150px;
+  border: 1px dashed rgba(255,255,255,0.2);
+}
+/* --- ANIMACIONES --- */
+@keyframes scan {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}

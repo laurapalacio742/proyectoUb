@@ -1,0 +1,135 @@
+<div class="detail-container" *ngIf="!loading(); else loadingTpl">
+  
+  <ng-container *ngIf="place() as p; else noDataTpl">
+    
+    <!-- PORTADA -->
+    <article class="cover-card neon-box" 
+             [style.background-image]="p.images?.[0]?.url ? 'url(' + p.images[0].url + ')' : 'none'">
+      <div class="card-glow"></div>
+
+      <div class="cover-info">
+        <span class="category-badge">{{ p.placeType?.name || 'Destino' }}</span>
+        <h1 class="neon-title">{{ p.name }}</h1>
+        <p class="description">{{ p.description }}</p>
+        
+        <div class="location-meta">
+          <span>📍 {{ p.city?.name }}</span>
+          <span>🏠 {{ p.addressLine || 'Dirección General' }}</span>
+        </div>
+      </div>
+
+      <button class="btn-fav-glow" (click)="addFavorite()">❤ Favoritos</button>
+    </article>
+
+    <!-- INFO GRID -->
+    <section class="info-grid">
+
+      <article class="glass-panel">
+        <h2><span class="dot"></span> Contactos</h2>
+        <div class="list-container">
+          <div class="contact-item" *ngFor="let c of p.contacts">
+            <span class="label">{{ c.contactType }}:</span>
+            <span class="link" (click)="trackContactClick()">{{ c.value }}</span>
+          </div>
+          
+          <div class="contact-item" *ngFor="let s of p.socialLinks">
+            <span class="label">{{ s.platform }}:</span>
+            <a [href]="s.url" target="_blank" class="link highlight">Ver Perfil</a>
+          </div>
+
+          <p class="empty-text" *ngIf="!p.contacts?.length && !p.socialLinks?.length">
+            No hay información de contacto disponible.
+          </p>
+        </div>
+      </article>
+
+      <article class="glass-panel">
+        <h2><span class="dot"></span> Horarios</h2>
+        <ul class="hours-list">
+          <li *ngFor="let h of p.openingHours" [class.closed]="h.isClosed">
+            <span class="day">
+              {{
+                h.weekday === 1 ? 'Lun' :
+                h.weekday === 2 ? 'Mar' :
+                h.weekday === 3 ? 'Mié' :
+                h.weekday === 4 ? 'Jue' :
+                h.weekday === 5 ? 'Vie' :
+                h.weekday === 6 ? 'Sáb' : 'Dom'
+              }}
+            </span>
+            <span class="time" *ngIf="!h.isClosed">
+              {{ h.openTime }} - {{ h.closeTime }}
+            </span>
+            <span class="time closed-label" *ngIf="h.isClosed">CERRADO</span>
+          </li>
+        </ul>
+      </article>
+
+    </section>
+
+    <!-- PANEL DE REPORTES -->
+    <section class="report-panel glass-panel">
+      <h2>¿Algo está mal?</h2>
+      <form [formGroup]="reportForm" (ngSubmit)="reportPlace()" class="report-form">
+        <div class="form-group">
+          <select formControlName="reason">
+            <option value="WRONG_INFO">Información incorrecta</option>
+            <option value="CLOSED">Lugar clausurado</option>
+            <option value="OTHER">Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <textarea formControlName="details" placeholder="Dinos qué está mal..."></textarea>
+        </div>
+        <button type="submit" [disabled]="reportForm.invalid" class="btn-send">
+          Enviar Reporte
+        </button>
+      </form>
+    </section>
+
+    <!-- EVENTOS -->
+    <section class="events-panel glass-panel" *ngIf="events().length > 0">
+      <h2><span class="dot"></span> Eventos en este lugar</h2>
+      <div class="event-list">
+        <div class="event-item neon-box" *ngFor="let ev of events()">
+          <h3>{{ ev.title }}</h3>
+          <p>{{ ev.description }}</p>
+          <div class="meta-info">
+            <span>📅 {{ ev.startTime | date:'shortTime' }}</span>
+            <span>💰 {{ ev.priceFrom | currency:ev.currency }}</span>
+          </div>
+          <button
+            *ngIf="authStore.hasRole('OWNER','ADMIN')"
+            class="btn-delete-neon"
+            (click)="deleteEvent(ev.id)">
+            Eliminar Evento
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </ng-container>
+
+</div>
+
+<!-- TOASTS -->
+<div class="toast-container" *ngIf="info() || error()">
+  <div class="toast info" *ngIf="info()" (click)="info.set(null)">{{ info() }}</div>
+  <div class="toast error" *ngIf="error()" (click)="error.set(null)">{{ error() }}</div>
+</div>
+
+<!-- LOADING -->
+<ng-template #loadingTpl>
+  <div class="loader-box">
+    <div class="spinner"></div>
+    <p>Cargando datos...</p>
+  </div>
+</ng-template>
+
+<!-- NO DATA -->
+<ng-template #noDataTpl>
+  <div class="error-zone">
+    <h2>Lugar no encontrado</h2>
+    <p>Lo sentimos, no pudimos encontrar lo que buscas.</p>
+  </div>
+</ng-template>

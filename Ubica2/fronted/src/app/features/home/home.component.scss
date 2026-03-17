@@ -1,0 +1,448 @@
+:host { display: block; }
+
+$neon-purple: #bc13fe;
+$white: #ffffff;
+
+.home-container {
+  padding: 0 20px 60px;
+  max-width: 1300px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* HERO & CARRUSEL (Igual que antes pero limpio) */
+.hero-section {
+  text-align: center;
+  padding: 60px 0 30px;
+  .neon-text-main {
+    font-size: 4rem; color: $white; text-transform: uppercase;
+    text-shadow: 0 0 20px rgba($neon-purple, 0.5);
+  }
+  .hero-desc { color: #aaa; margin: 15px auto; max-width: 600px; }
+}
+
+.featured-carousel-section {
+  height: 500px; margin-bottom: 40px; border-radius: 20px; overflow: hidden;
+  border: 1px solid rgba($neon-purple, 0.2); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+  swiper-container { width: 100%; height: 100%; &::part(button-prev), &::part(button-next) { display: none !important; } }
+}
+
+.slide-wrapper {
+  position: relative; width: 100%; height: 100%;
+  .slide-img { width: 100%; height: 100%; object-fit: cover; }
+  .slide-gradient { position: absolute; bottom: 0; width: 100%; height: 60%; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); z-index: 1; }
+  .slide-info { position: absolute; bottom: 40px; left: 40px; z-index: 2; color: $white; .slide-title { font-size: 2.8rem; margin: 10px 0; } }
+}
+
+/* --- PANEL DE FILTROS (REORGANIZACIÓN REAL) --- */
+.filters-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba($neon-purple, 0.1);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 40px;
+
+  .filters-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    flex-wrap: nowrap;
+
+    @media (max-width: 1024px) { flex-wrap: wrap; }
+  }
+
+  .search-box {
+    flex: 2.5; // El buscador ocupa el espacio mayor
+    min-width: 200px;
+  }
+
+  select {
+    flex: 1; // Las ciudades y tipos ocupan espacio igual
+    min-width: 150px;
+    background: #000;
+    border: 1px solid #222;
+    color: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    &:focus { border-color: $neon-purple; }
+  }
+
+  .price-select {
+    flex: 0.6; // El select de precio es más pequeño
+    min-width: 80px;
+  }
+
+  .actions-row {
+    flex: 0; // No crece, mantiene su tamaño
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    white-space: nowrap;
+  }
+
+  input {
+    width: 100%; background: #000; border: 1px solid #222; color: #fff;
+    padding: 10px; border-radius: 8px; &:focus { border-color: $neon-purple; }
+  }
+}
+
+.btn-neon-filter {
+  background: $neon-purple; color: #fff; border: none; padding: 10px 25px;
+  border-radius: 8px; cursor: pointer; font-weight: bold; text-transform: uppercase;
+  &:hover { box-shadow: 0 0 15px $neon-purple; }
+}
+
+.cyber-switch {
+  display: flex; align-items: center; gap: 8px; color: #aaa; font-size: 0.85rem;
+  input { display: none; }
+  .slider { 
+    width: 36px; height: 18px; background: #333; border-radius: 10px; position: relative; 
+    &::before { content: ""; position: absolute; height: 12px; width: 12px; left: 3px; top: 3px; background: #666; border-radius: 50%; transition: 0.3s; }
+  }
+  input:checked + .slider { background: $neon-purple; &::before { transform: translateX(18px); background: #fff; } }
+}
+.places-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); // Esto organiza las tarjetas solas
+  gap: 25px;
+  padding: 20px;
+  max-width: 1300px;
+  margin: 0 auto;
+
+  .place-card {
+    background: rgba(20, 20, 20, 0.8);
+    border: 1px solid rgba(188, 19, 254, 0.3); // Borde neón sutil
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    backdrop-filter: blur(10px);
+
+    &:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 20px rgba(188, 19, 254, 0.5);
+      border-color: #bc13fe;
+    }
+
+    .card-img-box {
+      position: relative;
+      width: 100%;
+      height: 200px; // Altura fija para todas las imágenes
+      overflow: hidden;
+      cursor: pointer;
+
+      .place-img-main {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; // Esto evita que la imagen se estire
+        transition: scale 0.5s ease;
+      }
+
+      &:hover .place-img-main {
+        scale: 1.1;
+      }
+    }
+
+    .card-content {
+      padding: 20px;
+
+      .place-title {
+        color: #fff;
+        font-size: 1.2rem;
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .description-text {
+        color: #ccc;
+        font-size: 0.9rem;
+        height: 45px; // Limita el texto para que las tarjetas midan lo mismo
+        overflow: hidden;
+        margin: 15px 0;
+      }
+
+      .place-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        font-size: 0.85rem;
+        color: #00ffcc; // Color Cyan Neón
+      }
+
+      .place-actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+
+        .btn-main-neon {
+          flex: 1;
+          background: transparent;
+          border: 1px solid #bc13fe;
+          color: #bc13fe;
+          padding: 10px;
+          cursor: pointer;
+          font-weight: bold;
+          transition: 0.3s;
+
+          &:hover {
+            background: #bc13fe;
+            color: white;
+            box-shadow: 0 0 15px #bc13fe;
+          }
+        }
+      }
+    }
+  }
+}
+/* Agrega esto dentro de .filters-panel o reemplaza esa parte */
+.filters-container {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 15px;
+  align-items: center;
+
+  .search-box { flex: 2; }
+  
+  .selects-group {
+    display: flex;
+    flex: 3;
+    gap: 10px;
+    
+    select {
+      flex: 1;
+      min-width: 120px;
+    }
+  }
+
+  .actions-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 1100px) {
+    flex-wrap: wrap;
+    .search-box, .selects-group { flex: 1 1 100%; }
+  }
+}
+
+/* Mejora para el botón de favorito */
+.heart-icon {
+  color: #444;
+  transition: 0.3s;
+  &.is-fav {
+    color: #ff0055;
+    text-shadow: 0 0 10px #ff0055;
+  }
+}
+
+.status-tag {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  &.active {
+    box-shadow: 0 0 5px rgba(0, 255, 136, 0.3);
+  }
+}
+
+/* LEAFLET MAP */
+.map-section {
+  margin-top: 50px;
+  margin-bottom: 50px;
+}
+
+.interactive-map {
+  width: 100%;
+  height: 500px;
+  position: relative;
+  border-radius: 20px;
+  border: 1px solid rgba($neon-purple, 0.4);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.8), 0 0 15px rgba($neon-purple, 0.2);
+}
+
+/* Estilos extra para Leaflet Routing Machine en modo oscuro/neon */
+::ng-deep {
+  .leaflet-routing-container {
+    background-color: rgba(10, 10, 10, 0.85) !important;
+    color: #fff !important;
+    border: 1px solid $neon-purple !important;
+    backdrop-filter: blur(5px);
+    
+    .leaflet-routing-alt {
+      background: transparent !important;
+      
+      h2, h3 { color: $neon-purple; }
+      tr:hover { background: rgba($neon-purple, 0.2); }
+    }
+  }
+
+  .btn-route-popup {
+    background: $neon-purple;
+    color: #fff;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+    width: 100%;
+    
+    &:hover { box-shadow: 0 0 10px $neon-purple; }
+  }
+
+  .leaflet-control-custom {
+    background-color: rgba(15, 15, 15, 0.9) !important;
+    border: 1px solid rgba($neon-purple, 0.5) !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+    box-shadow: 0 0 10px rgba($neon-purple, 0.4) !important;
+    transition: 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px !important;
+    height: 35px !important;
+
+    &:hover {
+       background-color: rgba($neon-purple, 0.4) !important;
+       box-shadow: 0 0 15px $neon-purple !important;
+    }
+  }
+
+  /* FIX: Leaflet Popup Dark Mode */
+  .leaflet-popup-content-wrapper, .leaflet-popup-tip {
+    background-color: rgba(15, 15, 15, 0.95);
+    color: #fff;
+    border: 1px solid rgba($neon-purple, 0.5);
+    box-shadow: 0 0 15px rgba($neon-purple, 0.3);
+  }
+
+  .leaflet-popup-content {
+    margin: 0;
+    padding: 0;
+    width: 250px !important;
+    text-align: left;
+    
+    .popup-img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 12px 12px 0 0;
+      border-bottom: 2px solid $neon-purple;
+    }
+    
+    .popup-info-padding {
+      padding: 12px;
+    }
+    
+    b {
+      font-size: 1.2rem;
+      color: $white;
+      display: block;
+      margin-bottom: 4px;
+      text-shadow: 0 0 10px rgba($neon-purple, 0.5);
+    }
+    
+    .popup-category {
+      font-size: 0.75rem;
+      color: $neon-purple;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 8px;
+    }
+    
+    .popup-distance {
+      font-size: 0.8rem;
+      color: #aaa;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+  }
+
+  .btn-popup-route {
+    background: transparent;
+    border: 1px solid $neon-purple;
+    color: $neon-purple;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.85rem;
+    transition: 0.3s;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    
+    &:hover {
+      background: rgba($neon-purple, 0.15);
+      box-shadow: 0 0 15px rgba($neon-purple, 0.4);
+    }
+  }
+
+  /* Pop-up Actions Container */
+  .popup-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .btn-popup-fav {
+    background: #222;
+    border: 1px solid #444;
+    color: #fff;
+    width: 35px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+    
+    &:hover { border-color: #ff0055; }
+    
+    .heart-icon { color: #555; font-size: 1.2rem; transition: 0.3s; }
+    &.is-fav .heart-icon { color: #ff0055; text-shadow: 0 0 8px #ff0055; }
+  }
+
+  /* Etiquetas de los nombres permanentemente visibles en el mapa */
+  .leaflet-tooltip.map-label-tooltip {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #fff !important;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-shadow: 0 0 5px #000, 0 0 10px #000, 0 0 15px rgba($neon-purple, 0.8);
+    opacity: 0.9 !important;
+  }
+  
+  /* Puntero para remarcar interactividad en las que sí se puede dar clic */
+  .leaflet-tooltip.map-label-tooltip.interactive-label {
+    cursor: pointer !important;
+  }
+
+  /* Estilos para el contexto real (Colegios, Hospitales, Malls) de Overpass */
+  .leaflet-tooltip.context-label-tooltip {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #bbb !important;
+    font-size: 0.65rem;
+    font-weight: normal;
+    text-shadow: 0 0 3px #000, 0 0 5px #000;
+  }
+}
+

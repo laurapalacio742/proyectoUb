@@ -1,0 +1,37 @@
+<div class="favorites-container">
+  <header class="favorites-header">
+    <h1 class="neon-title">Mis Favoritos</h1>
+    <p class="subtitle">Tus puntos de acceso guardados en la red.</p>
+  </header>
+
+  <div class="status-zone">
+    <p class="error-bubble" *ngIf="error()">
+      <span class="icon">⚠️</span> {{ error() }}
+    </p>
+  </div>
+
+  <section class="favorites-grid" *ngIf="items().length; else emptyTpl">
+    <article class="fav-card" *ngFor="let favorite of items()">
+      <div class="card-glow"></div>
+      
+      <div class="card-content">
+        <h3>{{ favorite.place.name }}</h3>
+        <p class="description">{{ favorite.place.description || 'Sin descripción disponible en la base de datos.' }}</p>
+      </div>
+
+      <div class="card-actions">
+        <a [routerLink]="['/places', favorite.place.id]" class="btn-detail">Ver Detalle</a>
+        <button type="button" class="btn-remove" (click)="remove(favorite.place.id)">Quitar</button>
+      </div>
+    </article>
+  </section>
+
+  <ng-template #emptyTpl>
+    <article class="empty-state neon-box">
+      <div class="icon-ghost">👻</div>
+      <h3>Tu bóveda está vacía</h3>
+      <p>Explora la ciudad y guarda tus lugares preferidos aquí.</p>
+      <a routerLink="/" class="btn-explore">Ir a Explorar</a>
+    </article>
+  </ng-template>
+</div>

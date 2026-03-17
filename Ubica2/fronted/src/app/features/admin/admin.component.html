@@ -1,0 +1,107 @@
+<div class="admin-container">
+  <section class="admin-header">
+    <h1 class="neon-title">Panel Administrativo</h1>
+    <p class="subtitle">Moderación, reportes y métricas operativas del sistema.</p>
+  </section>
+
+  <div class="status-messages">
+    <p class="error-msg" *ngIf="error()"><span class="icon">❌</span> {{ error() }}</p>
+    <p class="info-msg" *ngIf="info()"><span class="icon">✅</span> {{ info() }}</p>
+  </div>
+
+  <section class="cards-grid">
+    <article class="neon-card analytics" *ngIf="summary() as summary">
+      <div class="card-glow"></div>
+      <h2><i class="icon-stats"></i> Analytics Summary</h2>
+      <div class="total-big">
+        <span>Total Eventos</span>
+        <strong>{{ summary.totalEvents }}</strong>
+      </div>
+      <ul class="stats-list">
+        <li *ngFor="let item of summary.byType">
+          <span class="type">{{ item.eventType }}</span>
+          <span class="count">{{ item.total }}</span>
+        </li>
+      </ul>
+    </article>
+
+    <article class="neon-card moderation">
+      <div class="card-glow"></div>
+      <h2><i class="icon-shield"></i> Moderación Rápida</h2>
+      <form [formGroup]="moderationForm" (ngSubmit)="applyModeration()" class="admin-form">
+        <div class="form-row">
+          <input formControlName="placeId" placeholder="Place ID" />
+          <select formControlName="placeStatus">
+            <option value="DRAFT">DRAFT</option>
+            <option value="PUBLISHED">PUBLISHED</option>
+            <option value="SUSPENDED">SUSPENDED</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <input formControlName="eventId" placeholder="Event ID" />
+          <select formControlName="eventStatus">
+            <option value="ACTIVE">ACTIVE</option>
+            <option value="CANCELLED">CANCELLED</option>
+            <option value="SUSPENDED">SUSPENDED</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-action">Aplicar cambios</button>
+      </form>
+    </article>
+  </section>
+
+  <section class="neon-card block">
+    <div class="card-glow"></div>
+    <h2><i class="icon-flag"></i> Reportes Recientes</h2>
+    <div class="table-wrap">
+      <table class="neon-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Tipo</th>
+            <th>Razón</th>
+            <th>Estado</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let report of reports()">
+            <td><span class="id-tag">{{ report.id }}</span></td>
+            <td>{{ report.targetType }}</td>
+            <td>{{ report.reason }}</td>
+            <td>
+              <span class="status-tag" [attr.data-status]="report.status">
+                {{ report.status }}
+              </span>
+            </td>
+            <td class="actions">
+              <select #statusSelect [value]="report.status" class="mini-select">
+                <option value="OPEN">OPEN</option>
+                <option value="IN_REVIEW">IN_REVIEW</option>
+                <option value="RESOLVED">RESOLVED</option>
+                <option value="REJECTED">REJECTED</option>
+              </select>
+              <button type="button" class="btn-save" (click)="updateReportFromValue(report.id, statusSelect.value)">
+                Guardar
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="neon-card block audit">
+    <div class="card-glow"></div>
+    <h2><i class="icon-history"></i> Log de Auditoría</h2>
+    <ul class="audit-list">
+      <li *ngFor="let item of audit()">
+        <span class="date">{{ item.createdAt | date: 'short' }}</span>
+        <span class="entity">{{ item.entityType }}</span>
+        <span class="action">{{ item.action }}</span>
+      </li>
+    </ul>
+  </section>
+</div>

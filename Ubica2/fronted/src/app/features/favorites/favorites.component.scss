@@ -1,0 +1,128 @@
+$neon-purple: #bc13fe;
+$neon-red: #ff4d4d;
+$bg-card: rgba(15, 15, 20, 0.9);
+
+.favorites-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.favorites-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  .neon-title {
+    font-size: 2.8rem;
+    color: #fff;
+    text-shadow: 0 0 10px $neon-purple, 0 0 20px $neon-purple;
+    text-transform: uppercase;
+  }
+  .subtitle { color: #888; letter-spacing: 1px; }
+}
+
+/* GRID DE FAVORITOS */
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+.fav-card {
+  background: $bg-card;
+  border: 1px solid rgba($neon-purple, 0.2);
+  border-radius: 16px;
+  padding: 25px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  &:hover {
+    transform: translateY(-5px);
+    border-color: $neon-purple;
+    box-shadow: 0 0 20px rgba($neon-purple, 0.2);
+    .card-glow { opacity: 1; }
+  }
+
+  .card-glow {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at 50% 0%, rgba($neon-purple, 0.1), transparent);
+    opacity: 0;
+    transition: 0.4s;
+  }
+
+  h3 {
+    color: #fff;
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    z-index: 1;
+  }
+
+  .description {
+    color: #aaa;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+}
+
+/* BOTONES */
+.card-actions {
+  display: flex;
+  gap: 10px;
+  
+  .btn-detail {
+    flex: 2;
+    text-align: center;
+    text-decoration: none;
+    background: $neon-purple;
+    color: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    transition: 0.3s;
+    &:hover { filter: brightness(1.2); box-shadow: 0 0 10px $neon-purple; }
+  }
+
+  .btn-remove {
+    flex: 1;
+    background: transparent;
+    border: 1px solid $neon-red;
+    color: $neon-red;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.85rem;
+    transition: 0.3s;
+    &:hover { background: $neon-red; color: #fff; }
+  }
+}
+
+/* ESTADO VACÍO */
+.empty-state {
+  text-align: center;
+  padding: 60px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 20px;
+  border: 1px dashed #444;
+
+  .icon-ghost { font-size: 3rem; margin-bottom: 20px; }
+  h3 { color: #fff; margin-bottom: 10px; }
+  p { color: #666; margin-bottom: 30px; }
+  
+  .btn-explore {
+    display: inline-block;
+    color: $neon-purple;
+    border: 1px solid $neon-purple;
+    padding: 10px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    &:hover { background: $neon-purple; color: #fff; box-shadow: 0 0 20px $neon-purple; }
+  }
+}

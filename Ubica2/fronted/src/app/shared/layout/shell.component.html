@@ -1,0 +1,52 @@
+<div class="shell-wrapper">
+  <div class="shell-bg-overlay"></div>
+
+  <header class="topbar-cyber">
+    <div class="topbar-content">
+      <a routerLink="/" class="brand-logo">
+        <img src="logo_ubica2.jpg" alt="Ubica2 Logo" class="logo-image">
+      </a>
+
+      <nav class="nav-links">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <i class="icon">🔍</i> Explorar
+        </a>
+        <a routerLink="/agenda" routerLinkActive="active">
+          <i class="icon">📅</i> Agenda
+        </a>
+        <a *ngIf="authStore.isAuthenticated()" routerLink="/favorites" routerLinkActive="active">
+          <i class="icon">⭐</i> Favoritos
+        </a>
+        
+        <ng-container *ngIf="authStore.hasRole('OWNER', 'ADMIN')">
+          <a routerLink="/owner/place/new" routerLinkActive="active" class="special-link">Crear Lugar</a>
+          <a routerLink="/owner/event/new" routerLinkActive="active" class="special-link">Crear Evento</a>
+        </ng-container>
+
+        <a *ngIf="authStore.hasRole('ADMIN')" routerLink="/admin" routerLinkActive="active" class="admin-link">Admin</a>
+      </nav>
+
+      <div class="auth-actions">
+        <ng-container *ngIf="authStore.isAuthenticated(); else guestLinks">
+          <div class="user-profile">
+            <span class="role-badge">{{ authStore.user()?.role }}</span>
+            <button (click)="logout()" class="btn-logout" title="Cerrar Sesión">
+              <span class="exit-icon">⏻</span>
+            </button>
+          </div>
+        </ng-container>
+
+        <ng-template #guestLinks>
+          <div class="guest-btns">
+            <a routerLink="/login" class="btn-link">Ingresar</a>
+            <a routerLink="/register" class="btn-cta">Únete</a>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-viewport">
+    <router-outlet></router-outlet>
+  </main>
+</div>

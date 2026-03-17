@@ -1,0 +1,44 @@
+<div class="auth-overlay">
+  <section class="auth-card neon-box">
+    <div class="card-glow"></div>
+    
+    <header class="auth-header">
+      <h1 class="neon-title">Iniciar sesión</h1>
+      <p class="subtitle">Accede a la red del Quindío</p>
+    </header>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+      <div class="input-group">
+        <label>Email</label>
+        <div class="input-wrapper">
+          <input type="email" formControlName="email" placeholder="correo@dominio.com" />
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Contraseña</label>
+        <div class="input-wrapper">
+          <input type="password" formControlName="password" placeholder="••••••••" />
+        </div>
+      </div>
+
+      <button type="submit" class="btn-neon" [disabled]="loading()">
+        <span class="btn-text">{{ loading() ? 'Sincronizando...' : 'Entrar' }}</span>
+        <div class="btn-glow"></div>
+      </button>
+    </form>
+
+    <div class="status-zone">
+      <p class="error-bubble" *ngIf="error()">
+        <span class="icon">⚠️</span> {{ error() }}
+      </p>
+    </div>
+
+    <footer class="auth-footer">
+      <p class="hint">
+        ¿Aún no tienes cuenta? 
+        <a routerLink="/register" class="neon-link">Crear cuenta</a>
+      </p>
+    </footer>
+  </section>
+</div>

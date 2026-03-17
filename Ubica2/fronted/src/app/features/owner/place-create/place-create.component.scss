@@ -1,0 +1,115 @@
+$neon-purple: #bc13fe;
+$neon-blue: #00d2ff;
+$bg-card-dark: #0f0f12;
+
+.create-place-overlay {
+  padding: 50px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.form-card {
+  background: $bg-card-dark;
+  border: 1px solid rgba($neon-purple, 0.2);
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 850px;
+  width: 100%;
+  box-shadow: 0 0 50px rgba(0,0,0,0.7);
+  position: relative;
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: 35px;
+  .neon-title { font-size: 2.2rem; color: #fff; text-shadow: 0 0 10px $neon-purple; }
+  .subtitle { color: #555; font-size: 0.85rem; letter-spacing: 1px; }
+}
+
+.cyber-form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.form-section {
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.015);
+  border-radius: 12px;
+  border-left: 3px solid #333;
+  transition: 0.3s;
+
+  &:focus-within {
+    border-left-color: $neon-purple;
+    background: rgba($neon-purple, 0.02);
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    font-weight: 800;
+  }
+}
+
+.grid-row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 15px;
+  &.three-cols .input-group { flex: 1; }
+  .input-group { flex: 1; }
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  label { color: #888; font-size: 0.75rem; font-weight: 600; }
+  
+  input, select, textarea {
+    background: #000;
+    border: 1px solid #222;
+    color: #fff;
+    padding: 12px 15px;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+    &:focus { border-color: $neon-purple; box-shadow: 0 0 8px rgba($neon-purple, 0.2); }
+  }
+}
+
+.btn-submit-neon {
+  margin-top: 10px;
+  background: $neon-purple;
+  color: #fff;
+  border: none;
+  padding: 16px;
+  border-radius: 10px;
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba($neon-purple, 0.3);
+  transition: 0.3s ease;
+  
+  &:hover:not(:disabled) {
+    box-shadow: 0 0 25px $neon-purple;
+    transform: translateY(-2px);
+  }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+.msg-box {
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.9rem;
+  &.error { color: #ff4d4d; background: rgba(255, 77, 77, 0.1); border: 1px solid #ff4d4d; }
+  &.info { color: #00ff88; background: rgba(0, 255, 136, 0.1); border: 1px solid #00ff88; }
+}
+
+@media (max-width: 768px) {
+  .grid-row { flex-direction: column; gap: 15px; }
+}

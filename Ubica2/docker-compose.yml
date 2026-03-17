@@ -1,0 +1,8 @@
+version: '3.8'
+services:
+  ubica2-app:
+    build: 
+      context: ./fronted  # <--- Asegúrate de que apunte a tu carpeta de Angular
+    ports:
+      - "4200:4200"
+    container_name: ubica2_frontend

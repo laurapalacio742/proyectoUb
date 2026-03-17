@@ -1,0 +1,135 @@
+/* VARIABLES CYBER */
+$neon-purple: #bc13fe;
+$bg-card: rgba(10, 10, 15, 0.92);
+
+.auth-overlay {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh; /* Un poco más alto para acomodar los campos */
+  padding: 40px 20px;
+}
+
+.auth-card {
+  background: $bg-card;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba($neon-purple, 0.4);
+  border-radius: 24px;
+  padding: 45px;
+  width: 100%;
+  max-width: 450px; /* Un pelín más ancho para el registro */
+  position: relative;
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.9), 0 0 15px rgba($neon-purple, 0.15);
+
+  .neon-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #fff;
+    text-shadow: 0 0 15px $neon-purple;
+    margin-bottom: 5px;
+    letter-spacing: -1px;
+  }
+
+  .subtitle {
+    text-align: center;
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 35px;
+  }
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  .input-group {
+    label {
+      display: block;
+      color: #aaa;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      margin-left: 4px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid #2a2a2a;
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 10px;
+      outline: none;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+
+      &:focus {
+        border-color: $neon-purple;
+        background: rgba($neon-purple, 0.05);
+        box-shadow: 0 0 12px rgba($neon-purple, 0.4);
+      }
+    }
+  }
+}
+
+/* BOTÓN NEÓN */
+.btn-neon {
+  margin-top: 10px;
+  background: transparent;
+  border: 2px solid $neon-purple;
+  color: #fff;
+  padding: 16px;
+  border-radius: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  letter-spacing: 1px;
+
+  &:hover:not(:disabled) {
+    background: $neon-purple;
+    box-shadow: 0 0 30px $neon-purple;
+    transform: translateY(-2px);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    filter: grayscale(1);
+    cursor: not-allowed;
+  }
+}
+
+.error-bubble {
+  background: rgba(255, 77, 77, 0.15);
+  color: #ff6b6b;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ff4d4d;
+  font-size: 0.85rem;
+  margin-top: 25px;
+  text-align: center;
+  animation: shake 0.4s ease;
+}
+
+.auth-footer {
+  margin-top: 30px;
+  text-align: center;
+  color: #666;
+
+  .neon-link {
+    color: $neon-purple;
+    text-decoration: none;
+    font-weight: bold;
+    margin-left: 5px;
+    transition: 0.3s;
+    &:hover { text-shadow: 0 0 10px $neon-purple; color: #fff; }
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}

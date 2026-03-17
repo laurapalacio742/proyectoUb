@@ -1,0 +1,137 @@
+<div class="create-event-overlay">
+  <section class="form-card neon-box">
+    <div class="card-glow"></div>
+    
+    <header class="form-header">
+      <h1 class="neon-title">Crear Nuevo Evento</h1>
+      <p class="subtitle">Sincronización directa con `createEventSchema`</p>
+    </header>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="cyber-form">
+      
+      <div class="form-section">
+        <h2 class="section-label">Identidad del Evento</h2>
+        <div class="grid-row">
+          <div class="input-group">
+            <label>Lugar</label>
+            <select formControlName="placeId">
+              <option value="">Seleccionar Lugar</option>
+              <option *ngFor="let place of places()" [value]="place.id">{{ place.name }}</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Categoría</label>
+            <select formControlName="categoryId">
+              <option value="">Categoría (Opcional)</option>
+              <option *ngFor="let category of categories()" [value]="category.id">{{ category.name }}</option>
+            </select>
+          </div>
+        </div>
+        <div class="input-group full-width">
+          <label>Título del Evento</label>
+          <input type="text" formControlName="title" placeholder="Ej: Noche de Techno Neón" />
+        </div>
+        <div class="input-group full-width">
+          <label>Descripción</label>
+          <textarea formControlName="description" placeholder="¿De qué trata el evento?" rows="3"></textarea>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2 class="section-label">Reglas y Economía</h2>
+        <div class="grid-row three-cols">
+          <div class="input-group">
+            <label>Dress Code</label>
+            <input type="text" formControlName="dressCode" placeholder="Ej: Casual" />
+          </div>
+          <div class="input-group">
+            <label>Edad Mínima</label>
+            <input type="number" formControlName="minAge" placeholder="18" />
+          </div>
+          <div class="input-group">
+            <label>Moneda</label>
+            <input type="text" formControlName="currency" placeholder="COP" />
+          </div>
+        </div>
+        <div class="grid-row">
+          <div class="input-group">
+            <label>Precio Desde</label>
+            <input type="number" formControlName="priceFrom" placeholder="0" />
+          </div>
+          <div class="input-group">
+            <label>Precio Hasta</label>
+            <input type="number" formControlName="priceTo" placeholder="50000" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2 class="section-label">Ubicación del Evento (Opcional si es en el Lugar)</h2>
+        <p style="color: #888; font-size: 0.85rem; margin-bottom: 10px;">Haz clic en el mapa para colocar un pin con la ubicación exacta del evento.</p>
+        
+        <div id="event-map" class="interactive-map"></div>
+        
+        <div class="grid-row" style="margin-top: 15px;">
+          <div class="input-group">
+            <label>Latitud</label>
+            <input type="text" formControlName="latitude" readonly placeholder="Calculado..." />
+          </div>
+          <div class="input-group">
+            <label>Longitud</label>
+            <input type="text" formControlName="longitude" readonly placeholder="Calculado..." />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2 class="section-label">Programación</h2>
+        <div class="grid-row">
+          <div class="input-group">
+            <label>Hora Inicio</label>
+            <input type="text" formControlName="startTime" placeholder="20:00:00" />
+          </div>
+          <div class="input-group">
+            <label>Hora Fin</label>
+            <input type="text" formControlName="endTime" placeholder="23:00:00" />
+          </div>
+        </div>
+        <div class="grid-row three-cols">
+          <div class="input-group">
+            <label>Estado</label>
+            <select formControlName="status">
+              <option value="ACTIVE">ACTIVE</option>
+              <option value="CANCELLED">CANCELLED</option>
+              <option value="SUSPENDED">SUSPENDED</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Recurrencia</label>
+            <select formControlName="recurrenceWeekday">
+              <option value="">No recurrente</option>
+              <option value="0">Domingo</option>
+              <option value="1">Lunes</option>
+              <option value="2">Martes</option>
+              <option value="3">Miércoles</option>
+              <option value="4">Jueves</option>
+              <option value="5">Viernes</option>
+              <option value="6">Sábado</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Fecha Especial</label>
+            <input type="date" formControlName="specialDate" />
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-create-neon" [disabled]="loading()">
+        {{ loading() ? 'Sincronizando...' : 'Crear Evento' }}
+      </button>
+    </form>
+
+    <div class="status-messages">
+      <p class="error-msg" *ngIf="error()">{{ error() }}</p>
+      <p class="info-msg" *ngIf="info()">{{ info() }}</p>
+    </div>
+  </section>
+</div>
